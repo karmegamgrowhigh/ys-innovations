@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YS Innovations — Innovate Today, Lead Tomorrow · Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      --ys-black: #000000;
+      --ys-surface: #111113;
+      --ys-surface-2: #18181b;
+      --ys-warm-dark: #1d1300;
+      --ys-warm-border: #453114;
+      --ys-gold: #ffa918;
+      --ys-gold-hover: #f89a0c;
+      --ys-cream: #fff2dc;
+      --ys-white: #ffffff;
+      --ys-text-muted: #cfcfcf;
+      --ys-text-subtle: #9d9d9d;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--ys-black);
+      color: var(--ys-white);
+    }
+
+    body {
+      background-color: var(--ys-black);
+      color: var(--ys-white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading, button, .nav-label {
+      font-family: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .glass-nav {
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+    }
+
+    .apple-dark-card {
+      background: linear-gradient(180deg, #141416 0%, #0e0e10 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .apple-dark-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 169, 24, 0.35);
+      box-shadow: 0 14px 36px rgba(255, 169, 24, 0.08);
+    }
+
+    .warm-glow-card {
+      background: radial-gradient(120% 100% at 100% 0%, rgba(255, 169, 24, 0.13) 0%, #14110b 52%, #0e0e10 100%);
+      border: 1px solid #453114;
+    }
+
+    .link-row {
+      transition: background-color 0.18s ease;
+    }
+
+    .link-row:hover {
+      background-color: rgba(255, 255, 255, 0.035);
+    }
+
+    .seg-btn {
+      transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .seg-btn.active {
+      background: var(--ys-gold);
+      color: #000000;
+      box-shadow: 0 4px 14px rgba(255, 169, 24, 0.28);
+    }
+
+    .chip-btn {
+      transition: all 0.18s ease;
+    }
+
+    .chip-btn.selected {
+      background: var(--ys-gold);
+      color: #000000;
+      border-color: var(--ys-gold);
+    }
+
+    .toast-enter {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast-exit {
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-[#ffa918]/30 selection:text-[#fff2dc]">
+
+  <!-- Sticky Glassmorphic Header with Official YS Innovations Logo -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-white/[0.08]">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <img
+          id="brandLogoImg"
+          referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2025/01/image-8.png"
+          alt="YS Innovations"
+          class="h-8 sm:h-9 w-auto max-w-[165px] object-contain"
+        />
+        <span id="brandLogoFallback" class="hidden items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-[#ffa918] text-black flex items-center justify-center text-xs font-bold font-heading">YS</span>
+          <span class="text-sm font-semibold font-heading tracking-tight text-white">YS Innovations</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openQrHeaderBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[#ffffff] bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.08] transition-colors">
+          <svg class="w-3.5 h-3.5 text-[#ffa918]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v3h-1"></path>
+            <path d="M14 20h7"></path>
+          </svg>
+          <span>QR Code</span>
+        </button>
+        <button id="saveVcfHeaderBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#000000] bg-[#ffa918] hover:bg-[#f89a0c] transition-colors shadow-sm">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <line x1="19" y1="8" x2="19" y2="14"></line>
+            <line x1="22" y1="11" x2="16" y2="11"></line>
+          </svg>
+          <span>Save</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-2xl mx-auto px-4 sm:px-6 pt-5 pb-16 space-y-5">
+
+    <!-- Apple Pro-Style Hero Card with Official YS Innovations Hero Image -->
+    <section class="apple-dark-card rounded-[28px] overflow-hidden">
+      <div class="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-[#1d1300] overflow-hidden">
+        <img
+          referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2026/06/Frame-2147224571-2-1536x1334.webp"
+          alt="YS Innovations — Transforming Ideas into Results"
+          class="w-full h-full object-cover object-center"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/15"></div>
+
+        <div class="absolute top-3.5 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full text-[11px] font-medium font-heading text-[#fff2dc] bg-[#1d1300]/80 backdrop-blur-md border border-[#ffa918]/35">
+            Digital Growth Solutions
+          </span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-medium font-heading text-[#cfcfcf] bg-black/60 backdrop-blur-md border border-white/10">
+            Coimbatore, India
+          </span>
+        </div>
+
+        <div class="absolute bottom-4 left-5 right-5">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-[#ffa918] font-semibold font-heading">
+            Innovate Today, Lead Tomorrow
+          </p>
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white mt-1 leading-tight">
+            Transforming Ideas into Results
+          </h1>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6">
+        <p class="text-[14.5px] leading-relaxed text-[#cfcfcf]">
+          Website development, Shopify stores, mobile &amp; web apps, SEO, branding, and performance digital marketing — crafted to help your business stand out and scale.
+        </p>
+
+        <!-- Primary Action Pills -->
+        <div class="grid grid-cols-3 gap-2.5 mt-5">
+          <a href="tel:+918778900553" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 py-3 px-3 rounded-2xl bg-[#ffa918] hover:bg-[#f89a0c] text-[#000000] text-xs sm:text-sm font-semibold font-heading transition-colors shadow-sm">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>Call Now</span>
+          </a>
+
+          <a href="mailto:team@ysinnovations.com?subject=Project%20Enquiry%20%E2%80%94%20YS%20Innovations" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 py-3 px-3 rounded-2xl bg-white/[0.09] hover:bg-white/[0.15] text-white text-xs sm:text-sm font-medium font-heading transition-colors border border-white/[0.1]">
+            <svg class="w-4 h-4 shrink-0 text-[#ffa918]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Email Us</span>
+          </a>
+
+          <button id="saveVcfHeroBtn" type="button" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 py-3 px-3 rounded-2xl bg-[#1d1300] hover:bg-[#2c1d00] text-[#fff2dc] text-xs sm:text-sm font-medium font-heading transition-colors border border-[#453114]">
+            <svg class="w-4 h-4 shrink-0 text-[#ffa918]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Save Contact</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Contact List (iOS-Style Grouped Dark Card) -->
+    <section aria-labelledby="contact-heading">
+      <div class="flex items-center justify-between px-1 mb-2.5">
+        <h2 id="contact-heading" class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9d9d9d]">Direct Contact</h2>
+        <span class="text-[11px] text-[#ffa918] font-heading">Tap to Connect</span>
+      </div>
+
+      <div class="apple-dark-card rounded-[24px] divide-y divide-white/[0.07] overflow-hidden">
+        <!-- Phone -->
+        <div class="link-row flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5">
+          <a href="tel:+918778900553" class="flex items-center gap-3.5 min-w-0 flex-1">
+            <span class="w-10 h-10 rounded-2xl bg-[#ffa918]/15 text-[#ffa918] border border-[#ffa918]/25 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <div class="text-[15px] font-medium font-heading text-white truncate">+91 87789 00553</div>
+              <div class="text-xs text-[#9d9d9d]">Official Phone · Sales &amp; Support</div>
+            </div>
+          </a>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-copy="+91 87789 00553" class="copy-btn px-2.5 py-1.5 rounded-full text-xs font-medium text-[#cfcfcf] hover:text-white bg-white/[0.06] hover:bg-white/[0.12] transition-colors">
+              Copy
+            </button>
+            <a href="tel:+918778900553" class="px-3 py-1.5 rounded-full text-xs font-semibold text-[#000000] bg-[#ffa918] hover:bg-[#f89a0c] transition-colors">
+              Call
+            </a>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="link-row flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5">
+          <a href="mailto:team@ysinnovations.com?subject=Project%20Enquiry" class="flex items-center gap-3.5 min-w-0 flex-1">
+            <span class="w-10 h-10 rounded-2xl bg-[#ffa918]/15 text-[#ffa918] border border-[#ffa918]/25 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <div class="text-[15px] font-medium font-heading text-white truncate">team@ysinnovations.com</div>
+              <div class="text-xs text-[#9d9d9d]">Official Email · Proposals &amp; Enquiries</div>
+            </div>
+          </a>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-copy="team@ysinnovations.com" class="copy-btn px-2.5 py-1.5 rounded-full text-xs font-medium text-[#cfcfcf] hover:text-white bg-white/[0.06] hover:bg-white/[0.12] transition-colors">
+              Copy
+            </button>
+            <a href="mailto:team@ysinnovations.com?subject=Project%20Enquiry" class="px-3 py-1.5 rounded-full text-xs font-medium text-[#fff2dc] bg-[#1d1300] hover:bg-[#2c1d00] border border-[#453114] transition-colors">
+              Mail
+            </a>
+          </div>
+        </div>
+
+        <!-- Website -->
+        <a href="https://ysinnovations.com/" target="_blank" rel="noopener noreferrer" class="link-row flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-10 h-10 rounded-2xl bg-white/[0.07] text-white border border-white/[0.08] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <div class="text-[15px] font-medium font-heading text-white truncate">Official Website</div>
+              <div class="text-xs text-[#9d9d9d] truncate">ysinnovations.com</div>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-[#9d9d9d] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+
+        <!-- Contact Form Page -->
+        <a href="https://ysinnovations.com/contact-us/" target="_blank" rel="noopener noreferrer" class="link-row flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-10 h-10 rounded-2xl bg-white/[0.07] text-[#ffa918] border border-white/[0.08] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <div class="text-[15px] font-medium font-heading text-white truncate">Book a Consultation</div>
+              <div class="text-xs text-[#9d9d9d] truncate">ysinnovations.com/contact-us</div>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-[#9d9d9d] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Social Media Bento Grid (All 5 Verified Official Channels) -->
+    <section aria-labelledby="social-heading">
+      <div class="px-1 mb-2.5">
+        <h2 id="social-heading" class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9d9d9d]">Social Channels</h2>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <a href="https://www.instagram.com/ysinnovations/" target="_blank" rel="noopener noreferrer" class="apple-dark-card apple-dark-card-hover rounded-[20px] p-3.5 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-[#ffa918]/15 text-[#ffa918] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold font-heading text-white truncate">Instagram</div>
+            <div class="text-[11px] text-[#9d9d9d] truncate">@ysinnovations</div>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/company/ysinnovations" target="_blank" rel="noopener noreferrer" class="apple-dark-card apple-dark-card-hover rounded-[20px] p-3.5 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-[#ffa918]/15 text-[#ffa918] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold font-heading text-white truncate">LinkedIn</div>
+            <div class="text-[11px] text-[#9d9d9d] truncate">YS Innovations</div>
+          </div>
+        </a>
+
+        <a href="https://www.facebook.com/ysinnovations" target="_blank" rel="noopener noreferrer" class="apple-dark-card apple-dark-card-hover rounded-[20px] p-3.5 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-[#ffa918]/15 text-[#ffa918] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold font-heading text-white truncate">Facebook</div>
+            <div class="text-[11px] text-[#9d9d9d] truncate">/ysinnovations</div>
+          </div>
+        </a>
+
+        <a href="https://www.youtube.com/@ysinnovations" target="_blank" rel="noopener noreferrer" class="apple-dark-card apple-dark-card-hover rounded-[20px] p-3.5 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-[#ffa918]/15 text-[#ffa918] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold font-heading text-white truncate">YouTube</div>
+            <div class="text-[11px] text-[#9d9d9d] truncate">@ysinnovations</div>
+          </div>
+        </a>
+
+        <a href="https://x.com/ysinnovations" target="_blank" rel="noopener noreferrer" class="apple-dark-card apple-dark-card-hover rounded-[20px] p-3.5 flex items-center gap-3 col-span-2 sm:col-span-2">
+          <span class="w-9 h-9 rounded-xl bg-[#ffa918]/15 text-[#ffa918] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4l16 16"></path>
+              <path d="M20 4L4 20"></path>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold font-heading text-white truncate">X (Twitter)</div>
+            <div class="text-[11px] text-[#9d9d9d] truncate">@ysinnovations · Updates &amp; Insights</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Office Location Card -->
+    <section aria-labelledby="location-heading">
+      <div class="px-1 mb-2.5">
+        <h2 id="location-heading" class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9d9d9d]">Visit Our Office</h2>
+      </div>
+
+      <div class="warm-glow-card rounded-[24px] p-5">
+        <div class="flex items-start gap-3.5">
+          <span class="w-10 h-10 rounded-2xl bg-[#ffa918]/15 text-[#ffa918] border border-[#ffa918]/30 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-[15px] font-semibold font-heading text-white">YS Innovations — Coimbatore</h3>
+            <p class="text-sm text-[#cfcfcf] leading-relaxed mt-1">
+              Ekta Plaza, Indira Garden Road, Uppilipalayam, Coimbatore – 641015, Tamil Nadu, India
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mt-4 pt-4 border-t border-white/[0.08]">
+          <a
+            href="https://maps.app.goo.gl/R4Jyd3VimkCjAh2t7"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#ffa918] hover:bg-[#f89a0c] text-[#000000] text-xs sm:text-sm font-semibold font-heading transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+            <span>Open in Maps</span>
+          </a>
+          <button
+            type="button"
+            data-copy="YS Innovations, Ekta Plaza, Indira Garden Road, Uppilipalayam, Coimbatore – 641015"
+            class="copy-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-white text-xs sm:text-sm font-medium font-heading transition-colors"
+          >
+            <svg class="w-4 h-4 text-[#ffa918]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Address</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Segmented Brand Showcase (Services · Work & Products · Process) -->
+    <section aria-labelledby="explore-heading">
+      <div class="px-1 mb-3">
+        <h2 id="explore-heading" class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9d9d9d]">Explore YS Innovations</h2>
+      </div>
+
+      <div class="bg-white/[0.06] p-1 rounded-2xl grid grid-cols-3 gap-1 mb-3.5 border border-white/[0.06]" role="tablist" aria-label="Company showcase">
+        <button type="button" role="tab" aria-selected="true" data-tab="services" class="seg-btn active py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#cfcfcf]">
+          Services
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="work" class="seg-btn py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#cfcfcf]">
+          Work &amp; Products
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="process" class="seg-btn py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#cfcfcf]">
+          Our Process
+        </button>
+      </div>
+
+      <!-- Tab 1: Services -->
+      <div id="tab-services" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a href="https://ysinnovations.com/web-design-and-development/" target="_blank" rel="noopener noreferrer" class="apple-dark-card apple-dark-card-hover rounded-[20px] p-4 block">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold font-heading text-white">Web Design &amp; Development</span>
+            <span class="text-[#ffa918] text-xs">↗</span>
+          </div>
+          <p class="text-xs text-[#9d9d9d] mt-1.5 leading-relaxed">Static websites, WordPress, custom web applications, and mobile app development.</p>
+        </a>
+
+        <a href="https://ysinnovations.com/ecommerce-solution/" target="_blank" rel="noopener noreferrer" class="apple-dark-card apple-dark-card-hover rounded-[20px] p-4 block">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold font-heading text-white">Ecommerce &amp; Shopify</span>
+            <span class="text-[#ffa918] text-xs">↗</span>
+          </div>
+          <p class="text-xs text-[#9d9d9d] mt-1.5 leading-relaxed">High-converting Shopify stores and end-to-end online retail experiences.</p>
+        </a>
+
+        <a href="https://ysinnovations.com/digital-marketing/" target="_blank" rel="noopener noreferrer" class="apple-dark-card apple-dark-card-hover rounded-[20px] p-4 block">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold font-heading text-white">Digital Marketing</span>
+            <span class="text-[#ffa918] text-xs">↗</span>
+          </div>
+          <p class="text-xs text-[#9d9d9d] mt-1.5 leading-relaxed">Social Media, Facebook &amp; Instagram ads, content creation, and lead generation.</p>
+        </a>
+
+        <a href="https://ysinnovations.com/seo/" target="_blank" rel="noopener noreferrer" class="apple-dark-card apple-dark-card-hover rounded-[20px] p-4 block">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold font-heading text-white">SEO Growth</span>
+            <span class="text-[#ffa918] text-xs">↗</span>
+          </div>
+          <p class="text-xs text-[#9d9d9d] mt-1.5 leading-relaxed">Search Engine Optimization strategies built to rank and drive organic traffic.</p>
+        </a>
+
+        <a href="https://ysinnovations.com/graphic-design-branding/" target="_blank" rel="noopener noreferrer" class="apple-dark-card apple-dark-card-hover rounded-[20px] p-4 block sm:col-span-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold font-heading text-white">Graphic Design &amp; Branding</span>
+            <span class="text-[#ffa918] text-xs">↗</span>
+          </div>
+          <p class="text-xs text-[#9d9d9d] mt-1.5 leading-relaxed">Distinctive logo design, brochures, visual identity systems, and brand storytelling.</p>
+        </a>
+      </div>
+
+      <!-- Tab 2: Work & Products (Real Images from ysinnovations.com) -->
+      <div id="tab-work" class="hidden space-y-3">
+        <!-- Featured Product: YS LeadGen -->
+        <div class="warm-glow-card rounded-[22px] overflow-hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-5 items-center">
+            <div class="sm:col-span-2 p-4 flex flex-col justify-center">
+              <img
+                referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2026/07/ys-leadgen.png"
+                alt="YS LeadGen"
+                class="h-7 w-auto object-contain object-left mb-2"
+              />
+              <p class="text-xs text-[#cfcfcf] leading-relaxed">
+                In-house WordPress popup builder &amp; lead generation suite built by YS Innovations.
+              </p>
+            </div>
+            <div class="sm:col-span-3 bg-black/40 p-2">
+              <img
+                referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2026/07/product-YSLeadGen.webp"
+                alt="YS LeadGen Product Preview"
+                class="w-full h-36 sm:h-40 object-cover rounded-xl"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Portfolio Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div class="apple-dark-card rounded-[18px] overflow-hidden">
+            <img referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2026/07/project-affoverse.webp" alt="Affoverse Project" class="w-full h-28 object-cover" />
+            <div class="px-3 py-2 text-xs font-medium font-heading text-white truncate">Affoverse</div>
+          </div>
+          <div class="apple-dark-card rounded-[18px] overflow-hidden">
+            <img referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2026/07/project-hireZ.webp" alt="HireZ Project" class="w-full h-28 object-cover" />
+            <div class="px-3 py-2 text-xs font-medium font-heading text-white truncate">HireZ</div>
+          </div>
+          <div class="apple-dark-card rounded-[18px] overflow-hidden">
+            <img referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2026/07/project-print-my-expo.webp" alt="Print My Expo Project" class="w-full h-28 object-cover" />
+            <div class="px-3 py-2 text-xs font-medium font-heading text-white truncate">Print My Expo</div>
+          </div>
+          <div class="apple-dark-card rounded-[18px] overflow-hidden">
+            <img referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2026/07/project-vinmagal.webp" alt="Vinmagal Project" class="w-full h-28 object-cover" />
+            <div class="px-3 py-2 text-xs font-medium font-heading text-white truncate">Vinmagal</div>
+          </div>
+          <div class="apple-dark-card rounded-[18px] overflow-hidden">
+            <img referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2026/07/project-pattupavadai.webp" alt="Pattu Pavadai Project" class="w-full h-28 object-cover" />
+            <div class="px-3 py-2 text-xs font-medium font-heading text-white truncate">Pattu Pavadai</div>
+          </div>
+          <div class="apple-dark-card rounded-[18px] overflow-hidden">
+            <img referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2026/07/project-bharath-fabrication.webp" alt="Bharath Fabrication Project" class="w-full h-28 object-cover" />
+            <div class="px-3 py-2 text-xs font-medium font-heading text-white truncate">Bharath Fabrication</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Process (Real Images from Contact Page) -->
+      <div id="tab-process" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="apple-dark-card rounded-[20px] p-4 text-center">
+          <img referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2025/03/image-12.png" alt="We Listen" class="w-14 h-14 mx-auto object-contain mb-3" />
+          <div class="text-sm font-semibold font-heading text-[#ffa918]">We Listen</div>
+          <p class="text-xs text-[#9d9d9d] mt-1 leading-relaxed">Understanding your brand, goals, and audience before writing a single line.</p>
+        </div>
+        <div class="apple-dark-card rounded-[20px] p-4 text-center">
+          <img referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2025/03/image-13.png" alt="We Create" class="w-14 h-14 mx-auto object-contain mb-3" />
+          <div class="text-sm font-semibold font-heading text-[#ffa918]">We Create</div>
+          <p class="text-xs text-[#9d9d9d] mt-1 leading-relaxed">Designing bespoke websites, stores, campaigns, and digital products.</p>
+        </div>
+        <div class="apple-dark-card rounded-[20px] p-4 text-center">
+          <img referrerpolicy="no-referrer" src="https://ysinnovations.com/wp-content/uploads/2025/03/image-14.png" alt="We Deliver" class="w-14 h-14 mx-auto object-contain mb-3" />
+          <div class="text-sm font-semibold font-heading text-[#ffa918]">We Deliver</div>
+          <p class="text-xs text-[#9d9d9d] mt-1 leading-relaxed">Launching with measurable performance, SEO readiness, and ongoing support.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Quick Enquiry Composer -->
+    <section aria-labelledby="enquiry-heading">
+      <div class="px-1 mb-2.5">
+        <h2 id="enquiry-heading" class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9d9d9d]">Start a Conversation</h2>
+      </div>
+
+      <div class="apple-dark-card rounded-[24px] p-5 space-y-4">
+        <div>
+          <p class="text-xs font-medium font-heading text-[#cfcfcf] mb-2">What are you looking to build?</p>
+          <div id="serviceChips" class="flex flex-wrap gap-2">
+            <button type="button" data-service="Website / Web App Development" class="chip-btn selected px-3 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-white/[0.06] text-[#cfcfcf]">Website / Web App</button>
+            <button type="button" data-service="Shopify Ecommerce Store" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-white/[0.06] text-[#cfcfcf]">Shopify Store</button>
+            <button type="button" data-service="Digital Marketing & Lead Generation" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-white/[0.06] text-[#cfcfcf]">Digital Marketing</button>
+            <button type="button" data-service="SEO & Organic Growth" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-white/[0.06] text-[#cfcfcf]">SEO</button>
+            <button type="button" data-service="Branding & Graphic Design" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-white/[0.06] text-[#cfcfcf]">Branding &amp; Design</button>
+            <button type="button" data-service="Mobile App Development" class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-white/[0.06] text-[#cfcfcf]">Mobile App</button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-black/50 p-3.5 text-xs text-[#cfcfcf] leading-relaxed border border-white/[0.07]">
+          <span class="block text-[10px] uppercase tracking-wider text-[#ffa918] font-semibold font-heading mb-1">Ready-to-Send Enquiry</span>
+          <span id="enquiryPreviewText"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <a id="sendEmailEnquiryBtn" href="mailto:team@ysinnovations.com" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#ffa918] hover:bg-[#f89a0c] text-[#000000] text-xs font-semibold font-heading transition-colors">
+            <span>Send via Email</span>
+          </a>
+          <a id="sendWhatsappEnquiryBtn" href="https://wa.me/918778900553" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-white/[0.09] hover:bg-white/[0.15] text-white text-xs font-medium font-heading transition-colors border border-white/[0.08]">
+            <span>Send via WhatsApp</span>
+          </a>
+          <button id="copyEnquiryBtn" type="button" class="py-2.5 px-4 rounded-xl bg-[#1d1300] hover:bg-[#2c1d00] text-[#fff2dc] text-xs font-medium font-heading transition-colors border border-[#453114]">
+            Copy Message
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer with Built-In QR Code Studio Trigger -->
+    <footer class="pt-4 text-center space-y-3">
+      <button id="openQrFooterBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141416] hover:bg-[#1d1300] text-white text-xs font-medium font-heading border border-[#453114] shadow-sm transition-colors">
+        <svg class="w-4 h-4 text-[#ffa918]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <path d="M14 14h3v3h-3z"></path>
+          <path d="M20 14v3h-1"></path>
+          <path d="M14 20h7"></path>
+        </svg>
+        <span>Generate &amp; Download Branded QR Code</span>
+      </button>
+      <p class="text-[11px] text-[#9d9d9d]">
+        YS Innovations · Innovate Today, Lead Tomorrow · Coimbatore
+      </p>
+    </footer>
+  </main>
+
+  <!-- Branded QR Code Studio Modal -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="bg-[#111113] rounded-[28px] max-w-md w-full p-6 shadow-2xl border border-[#453114] relative">
+      <button id="closeQrModalBtn" type="button" aria-label="Close QR dialog" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-[#cfcfcf] flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <h3 id="qrModalTitle" class="text-lg font-semibold font-heading tracking-tight text-white">YS Innovations QR Studio</h3>
+      <p class="text-xs text-[#9d9d9d] mt-0.5">Scan to open all links or save contact directly.</p>
+
+      <div class="bg-white/[0.06] p-1 rounded-xl grid grid-cols-2 gap-1 mt-4 border border-white/[0.06]">
+        <button id="qrModeUrlBtn" type="button" class="seg-btn active py-1.5 rounded-lg text-xs font-semibold text-[#cfcfcf]">
+          Page Link QR
+        </button>
+        <button id="qrModeVcardBtn" type="button" class="seg-btn py-1.5 rounded-lg text-xs font-semibold text-[#cfcfcf]">
+          Direct Contact (vCard)
+        </button>
+      </div>
+
+      <div id="qrUrlInputWrap" class="mt-3.5">
+        <label for="qrUrlInput" class="block text-[11px] font-medium font-heading text-[#cfcfcf] mb-1">
+          Hosted Page URL (GitHub Pages / Netlify link)
+        </label>
+        <div class="flex gap-2">
+          <input
+            id="qrUrlInput"
+            type="url"
+            value="https://ysinnovations.com/"
+            placeholder="https://your-username.github.io/ys-innovations/"
+            class="flex-1 px-3 py-2 rounded-xl text-xs bg-black border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-[#ffa918]"
+          />
+          <button id="updateQrBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#ffa918] hover:bg-[#f89a0c] text-black transition-colors">
+            Update
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mt-3">
+        <span class="text-[11px] font-medium font-heading text-[#9d9d9d]">QR Card Style</span>
+        <div class="inline-flex bg-white/[0.06] p-0.5 rounded-lg border border-white/[0.06]">
+          <button id="qrThemeDarkBtn" type="button" class="seg-btn active px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#cfcfcf]">Black &amp; Gold</button>
+          <button id="qrThemeLightBtn" type="button" class="seg-btn px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#cfcfcf]">Light Gold</button>
+        </div>
+      </div>
+
+      <div class="mt-3 flex flex-col items-center justify-center bg-black rounded-2xl p-4 border border-white/[0.08]">
+        <canvas id="qrCanvas" width="360" height="450" class="w-60 h-auto rounded-2xl shadow-lg"></canvas>
+        <p id="qrCaption" class="text-[11px] text-[#9d9d9d] mt-3 text-center break-all"></p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 mt-4">
+        <button id="downloadQrBtn" type="button" class="py-2.5 px-4 rounded-xl bg-[#ffa918] hover:bg-[#f89a0c] text-black text-xs font-semibold font-heading transition-colors">
+          Download QR PNG
+        </button>
+        <button id="copyQrLinkBtn" type="button" class="py-2.5 px-4 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-white text-xs font-medium font-heading transition-colors">
+          Copy Link / Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast -->
+  <div id="toast" role="status" aria-live="polite" class="toast-exit fixed bottom-6 left-1/2 z-50 px-4 py-2.5 rounded-full bg-[#ffa918] text-black text-xs font-semibold font-heading shadow-lg transition-all duration-200 whitespace-nowrap">
+    Copied
+  </div>
+
+  <script>
+    (function () {
+      const VCARD_TEXT = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Innovations;YS;;;",
+        "FN:YS Innovations",
+        "ORG:YS Innovations",
+        "TITLE:Website, Shopify, App & Digital Marketing Company",
+        "TEL;TYPE=WORK,VOICE:+918778900553",
+        "EMAIL;TYPE=WORK:team@ysinnovations.com",
+        "URL:https://ysinnovations.com/",
+        "ADR;TYPE=WORK:;;Ekta Plaza, Indira Garden Road, Uppilipalayam;Coimbatore;Tamil Nadu;641015;India",
+        "NOTE:Innovate Today, Lead Tomorrow | IG: @ysinnovations | LI: linkedin.com/company/ysinnovations",
+        "END:VCARD"
+      ].join("\n");
+
+      const state = {
+        selectedService: "Website / Web App Development",
+        activeTab: "services",
+        qrMode: "url",
+        qrTheme: "dark",
+        qrUrl: "https://ysinnovations.com/"
+      };
+
+      try {
+        if (window.location && /^https?:\/\//i.test(window.location.href) && !window.location.hostname.includes("googleusercontent")) {
+          state.qrUrl = window.location.href.split("#")[0];
+        }
+      } catch (e) {
+        // Keep default URL
+      }
+
+      // Graceful fallback if external host blocks hotlinking in restricted previews
+      const brandLogoImg = document.getElementById("brandLogoImg");
+      const brandLogoFallback = document.getElementById("brandLogoFallback");
+      if (brandLogoImg && brandLogoFallback) {
+        brandLogoImg.addEventListener("error", () => {
+          brandLogoImg.classList.add("hidden");
+          brandLogoFallback.classList.remove("hidden");
+          brandLogoFallback.classList.add("inline-flex");
+        });
+      }
+      document.querySelectorAll("img").forEach((img) => {
+        if (img.id === "brandLogoImg") return;
+        img.addEventListener("error", () => {
+          img.style.opacity = "0";
+        });
+      });
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove("toast-exit");
+        toastEl.classList.add("toast-enter");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("toast-enter");
+          toastEl.classList.add("toast-exit");
+        }, 2200);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(label || "Copied to clipboard");
+          }).catch(() => {
+            fallbackCopy(text, label);
+          });
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(label || "Copied to clipboard");
+        } catch (err) {
+          showToast("Unable to copy automatically");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function downloadVCard() {
+        const blob = new Blob([VCARD_TEXT], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "YS-Innovations-Contact.vcf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Contact card (.vcf) downloaded");
+      }
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-copy");
+          if (val) copyText(val, "Copied: " + (val.length > 26 ? val.slice(0, 26) + "…" : val));
+        });
+      });
+
+      document.getElementById("saveVcfHeaderBtn").addEventListener("click", downloadVCard);
+      document.getElementById("saveVcfHeroBtn").addEventListener("click", downloadVCard);
+
+      // Quick Enquiry Builder
+      const enquiryPreviewEl = document.getElementById("enquiryPreviewText");
+      const sendEmailEnquiryBtn = document.getElementById("sendEmailEnquiryBtn");
+      const sendWhatsappEnquiryBtn = document.getElementById("sendWhatsappEnquiryBtn");
+      const copyEnquiryBtn = document.getElementById("copyEnquiryBtn");
+
+      function updateEnquiry() {
+        const msg = `Hi YS Innovations team, I'd like to discuss a ${state.selectedService} project for my business. Could we schedule a quick consultation?`;
+        enquiryPreviewEl.textContent = msg;
+        sendEmailEnquiryBtn.href =
+          "mailto:team@ysinnovations.com?subject=" +
+          encodeURIComponent("Enquiry: " + state.selectedService) +
+          "&body=" +
+          encodeURIComponent(msg);
+        sendWhatsappEnquiryBtn.href =
+          "https://wa.me/918778900553?text=" + encodeURIComponent(msg);
+      }
+
+      document.querySelectorAll("#serviceChips .chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#serviceChips .chip-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          state.selectedService = btn.getAttribute("data-service");
+          updateEnquiry();
+        });
+      });
+
+      copyEnquiryBtn.addEventListener("click", () => {
+        copyText(enquiryPreviewEl.textContent, "Enquiry message copied");
+      });
+
+      updateEnquiry();
+
+      // Segmented Tabs
+      const tabPanels = {
+        services: document.getElementById("tab-services"),
+        work: document.getElementById("tab-work"),
+        process: document.getElementById("tab-process")
+      };
+
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          state.activeTab = target;
+          document.querySelectorAll("[data-tab]").forEach((b) => {
+            const isActive = b.getAttribute("data-tab") === target;
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-selected", String(isActive));
+          });
+          Object.keys(tabPanels).forEach((key) => {
+            tabPanels[key].classList.toggle("hidden", key !== target);
+          });
+        });
+      });
+
+      // Branded QR Studio Modal
+      const qrModal = document.getElementById("qrModal");
+      const qrUrlInput = document.getElementById("qrUrlInput");
+      const qrUrlInputWrap = document.getElementById("qrUrlInputWrap");
+      const qrCanvas = document.getElementById("qrCanvas");
+      const qrCaption = document.getElementById("qrCaption");
+      const qrModeUrlBtn = document.getElementById("qrModeUrlBtn");
+      const qrModeVcardBtn = document.getElementById("qrModeVcardBtn");
+
+      qrUrlInput.value = state.qrUrl;
+
+      function drawRoundedRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      function isFinderCenter(r, c, count) {
+        const inTL = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+        const inTR = r >= 2 && r <= 4 && c >= count - 5 && c <= count - 3;
+        const inBL = r >= count - 5 && r <= count - 3 && c >= 2 && c <= 4;
+        return inTL || inTR || inBL;
+      }
+
+      function renderBrandedQR() {
+        const ctx = qrCanvas.getContext("2d");
+        const w = qrCanvas.width;
+        const h = qrCanvas.height;
+        const isDark = state.qrTheme === "dark";
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Card background in YS Innovations exact palette
+        drawRoundedRect(ctx, 0, 0, w, h, 24);
+        ctx.fillStyle = isDark ? "#000000" : "#ffffff";
+        ctx.fill();
+
+        // Subtle gold border frame
+        drawRoundedRect(ctx, 3, 3, w - 6, h - 6, 22);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "#ffa918";
+        ctx.stroke();
+
+        // Header brand mark
+        ctx.fillStyle = isDark ? "#ffffff" : "#000000";
+        ctx.font = "700 18px Poppins, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("YS INNOVATIONS", w / 2, 40);
+
+        ctx.fillStyle = "#ffa918";
+        ctx.font = "600 10px Poppins, sans-serif";
+        ctx.fillText("INNOVATE TODAY, LEAD TOMORROW", w / 2, 58);
+
+        const payload = state.qrMode === "url"
+          ? (state.qrUrl.trim() || "https://ysinnovations.com/")
+          : VCARD_TEXT;
+
+        if (typeof window.qrcode !== "function") {
+          ctx.fillStyle = isDark ? "#ffffff" : "#000000";
+          ctx.font = "600 14px Poppins, sans-serif";
+          ctx.fillText("QR library loading...", w / 2, h / 2);
+          return;
+        }
+
+        try {
+          const qr = window.qrcode(0, state.qrMode === "url" ? "M" : "L");
+          qr.addData(payload);
+          qr.make();
+
+          const count = qr.getModuleCount();
+          const boxX = 32;
+          const boxY = 76;
+          const boxSize = w - 64; // 296px
+
+          // High-contrast warm cream/white quiet zone so every camera scans instantly
+          drawRoundedRect(ctx, boxX, boxY, boxSize, boxSize, 18);
+          ctx.fillStyle = isDark ? "#fff2dc" : "#ffffff";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = isDark ? "#ffa918" : "#453114";
+          ctx.stroke();
+
+          const innerPad = 18;
+          const qrSize = boxSize - innerPad * 2;
+          const cell = qrSize / count;
+          const startX = boxX + innerPad;
+          const startY = boxY + innerPad;
+
+          for (let r = 0; r < count; r++) {
+            for (let c = 0; c < count; c++) {
+              if (qr.isDark(r, c)) {
+                ctx.fillStyle = isFinderCenter(r, c, count) ? "#f89a0c" : "#000000";
+                ctx.fillRect(
+                  Math.floor(startX + c * cell),
+                  Math.floor(startY + r * cell),
+                  Math.ceil(cell),
+                  Math.ceil(cell)
+                );
+              }
+            }
+          }
+
+          // Bottom gold CTA pill
+          const pillW = 210;
+          const pillH = 34;
+          const pillX = (w - pillW) / 2;
+          const pillY = boxY + boxSize + 24;
+          drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 17);
+          ctx.fillStyle = "#ffa918";
+          ctx.fill();
+
+          ctx.fillStyle = "#000000";
+          ctx.font = "700 12px Poppins, sans-serif";
+          ctx.textAlign = "center";
+          const cta = state.qrMode === "url" ? "SCAN TO CONNECT" : "SCAN TO SAVE CONTACT";
+          ctx.fillText(cta, w / 2, pillY + 21);
+
+          qrCaption.textContent = state.qrMode === "url"
+            ? "Points to: " + payload
+            : "Embeds phone, email, website, Coimbatore office & socials";
+        } catch (err) {
+          ctx.fillStyle = "#ffa918";
+          ctx.font = "500 13px Poppins, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("URL too long for QR code", w / 2, h / 2);
+        }
+      }
+
+      function setQrMode(mode) {
+        state.qrMode = mode;
+        qrModeUrlBtn.classList.toggle("active", mode === "url");
+        qrModeVcardBtn.classList.toggle("active", mode === "vcard");
+        qrUrlInputWrap.classList.toggle("hidden", mode !== "url");
+        renderBrandedQR();
+      }
+
+      function openQrModal() {
+        qrModal.classList.remove("hidden");
+        renderBrandedQR();
+      }
+
+      function closeQrModal() {
+        qrModal.classList.add("hidden");
+      }
+
+      document.getElementById("openQrHeaderBtn").addEventListener("click", openQrModal);
+      document.getElementById("openQrFooterBtn").addEventListener("click", openQrModal);
+      document.getElementById("closeQrModalBtn").addEventListener("click", closeQrModal);
+
+      qrModal.addEventListener("click", (e) => {
+        if (e.target === qrModal) closeQrModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !qrModal.classList.contains("hidden")) {
+          closeQrModal();
+        }
+      });
+
+      const qrThemeDarkBtn = document.getElementById("qrThemeDarkBtn");
+      const qrThemeLightBtn = document.getElementById("qrThemeLightBtn");
+      function setQrTheme(theme) {
+        state.qrTheme = theme;
+        qrThemeDarkBtn.classList.toggle("active", theme === "dark");
+        qrThemeLightBtn.classList.toggle("active", theme === "light");
+        renderBrandedQR();
+      }
+      qrThemeDarkBtn.addEventListener("click", () => setQrTheme("dark"));
+      qrThemeLightBtn.addEventListener("click", () => setQrTheme("light"));
+
+      qrModeUrlBtn.addEventListener("click", () => setQrMode("url"));
+      qrModeVcardBtn.addEventListener("click", () => setQrMode("vcard"));
+
+      document.getElementById("updateQrBtn").addEventListener("click", () => {
+        const val = qrUrlInput.value.trim();
+        if (!val) {
+          showToast("Please enter a valid URL");
+          return;
+        }
+        state.qrUrl = val;
+        renderBrandedQR();
+        showToast("QR code updated");
+      });
+
+      document.getElementById("downloadQrBtn").addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.download = state.qrMode === "url"
+          ? "YS-Innovations-Links-QR.png"
+          : "YS-Innovations-Contact-vCard-QR.png";
+        link.href = qrCanvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("QR PNG downloaded");
+      });
+
+      document.getElementById("copyQrLinkBtn").addEventListener("click", () => {
+        if (state.qrMode === "url") {
+          copyText(state.qrUrl, "URL copied");
+        } else {
+          copyText(VCARD_TEXT, "vCard data copied");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
